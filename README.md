@@ -14,9 +14,20 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create a local env file first:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cp .env.example .env.local
+```
+
+Set `LINKEDIN_API_BASE_URL` in `.env.local`, then open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+The home page now starts a LinkedIn login session through Next.js API routes:
+
+- `POST /api/linkedin/start-login`
+- `GET /api/linkedin/status/:userId`
+
+When login starts, the app opens the returned VNC URL in a new tab, polls status every 2.5 seconds, and closes the VNC tab once the backend returns `{"connected": true}`.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
